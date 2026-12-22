@@ -7,8 +7,7 @@ const sections = [
     title: "Qué datos trata la app",
     body: [
       "Datos del cuestionario de orientación: respuestas, familia o ciclo recomendado, centro, género, edad y duración aproximada del test. El envío y el tratamiento de estos datos requieren tu consentimiento expreso: sin consentimiento no se puede iniciar ni completar el cuestionario desde la app.",
-      "Datos del sorteo: nombre completo y correo electrónico, solo si decides participar y marcas la casilla correspondiente.",
-      "Datos técnicos y de uso: eventos de inicio, visualización de resultados y eventos de diagnóstico. Estos eventos se registran al aceptar la política de privacidad del cuestionario o al inscribirte en el sorteo.",
+      "Datos técnicos y de uso: eventos de inicio, visualización de resultados y eventos de diagnóstico. Estos eventos se registran al aceptar la política de privacidad del cuestionario.",
     ],
   },
   {
@@ -16,7 +15,6 @@ const sections = [
     title: "Para qué se usan",
     body: [
       "Generar las recomendaciones académicas y el informe descargable con tu perfil.",
-      "Gestionar la inscripción voluntaria en el sorteo y contactar a los ganadores cuando proceda.",
       "Medir el uso de la aplicación y corregir incidencias técnicas —solo con tu consentimiento— para mejorar la experiencia.",
       "Si no otorgas consentimiento, no podrás utilizar el cuestionario dentro de la app; puedes solicitar alternativas o información al centro responsable.",
     ],
@@ -25,7 +23,7 @@ const sections = [
     icon: Database,
     title: "Base legal y destinatarios",
     body: [
-      "La base legal del tratamiento para el cuestionario y el sorteo es el consentimiento informado que das en la propia app.",
+      "La base legal del tratamiento para el cuestionario es el consentimiento informado que das en la propia app.",
       "Los datos enviados se almacenan en Supabase (proveedor tecnológico). Solo se compartirán con terceros cuando sea necesario para prestar el servicio o por obligación legal.",
       "No vendemos ni cedemos tus datos para publicidad comportamental.",
     ],
@@ -36,7 +34,6 @@ const sections = [
     body: [
       "Si aceptas la política de privacidad, las respuestas se conservan el tiempo necesario para generar el informe y prestar el servicio educativo.",
       "Si no das tu consentimiento, no se realizará ningún envío ni tratamiento de tus respuestas en el servidor; no existe una opción de procesamiento sólo local para completar el cuestionario dentro de la app.",
-      "Los datos del sorteo se conservarán hasta su resolución o el periodo administrativo necesario para gestionar el premio.",
     ],
   },
   {
@@ -44,7 +41,6 @@ const sections = [
     title: "Tus derechos y cómo retirar el consentimiento",
     body: [
       "Tienes derecho de acceso, rectificación, supresión, oposición, limitación y portabilidad cuando proceda —dirígete al centro responsable o al contacto designado para Descubre-T.",
-      "Si quieres retirar el consentimiento para el sorteo, ponte en contacto con el centro antes del cierre de la inscripción y tu participación será eliminada.",
       "Si diste consentimiento para enviar el cuestionario y quieres que tus datos sean eliminados del servidor, solicita su supresión indicando el `submissionId` (si lo conservas) o la fecha aproximada del envío; el centro gestionará la petición.",
       "Para revocar la analítica localmente, borra los datos del sitio en tu navegador o solicita la retirada por los canales del centro.",
     ],
@@ -128,7 +124,7 @@ const PrivacyPolicy = () => {
             <div className="rounded-2xl border border-border bg-[hsl(var(--muted))] p-4 text-left">
               <p className="text-[10px] font-black uppercase tracking-[0.18em] text-primary">Resumen rápido</p>
               <p className="mt-2 text-sm font-semibold text-foreground">
-                El cuestionario requiere consentimiento expreso; el sorteo es opcional; los datos no se usan para publicidad.
+                El cuestionario requiere consentimiento expreso y los datos no se usan para publicidad.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-[hsl(var(--muted))] p-4 text-left">

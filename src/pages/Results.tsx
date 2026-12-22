@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Download } from "lucide-react";
 import { Capacitor } from "@capacitor/core";
 import Header from "@/components/Header";
 import ResultCard from "@/components/ResultCard";
-import SorteoModal from "@/components/SorteoModal";
 import type { CicloConPuntuacion, FamiliaKey } from "@/data/ciclos";
 import { trackEvent } from "@/lib/supabase";
 import { FAMILIA_LABEL } from "@/components/ResultadosCiclos";
@@ -140,10 +139,6 @@ function generarInformeHTML(data: ResultsData): string {
 
 const Results = () => {
   const navigate = useNavigate();
-  const [modalSorteo, setModalSorteo] = useState(false);
-  const [inscrito, setInscrito] = useState(
-    () => sessionStorage.getItem("eligetufut_inscrito") === "1"
-  );
 
   const data = useMemo<ResultsData | null>(() => {
     const raw = sessionStorage.getItem("descubre-t_results");
@@ -324,22 +319,6 @@ const Results = () => {
         </div>
 
         <div className="mt-5 sm:mt-7 flex flex-col gap-3">
-          {inscrito ? (
-            <button
-              disabled
-              className="btn-primary w-full"
-              style={{ opacity: 0.55, cursor: "default" }}
-            >
-              ✓ Ya estás inscrito en el sorteo
-            </button>
-          ) : (
-            <button
-              onClick={() => setModalSorteo(true)}
-              className="btn-primary w-full tap-fast"
-            >
-              ¿Quieres participar en el sorteo?
-            </button>
-          )}
           <button
             onClick={moreInfo}
             className="w-full tap-fast py-3 px-4 rounded-xl font-bold text-sm text-white transition-colors"
@@ -357,16 +336,6 @@ const Results = () => {
           Descargar informe
         </button>
       </main>
-
-      <SorteoModal
-        open={modalSorteo}
-        onClose={() => setModalSorteo(false)}
-        onSuccess={() => {
-          sessionStorage.setItem("descubre-t_inscrito", "1");
-          setInscrito(true);
-          setModalSorteo(false);
-        }}
-      />
     </div>
   );
 };

@@ -71,22 +71,6 @@ export interface SubmitQuizResult {
   error?: unknown;
 }
 
-export async function submitRaffle(payload: {
-  nombreCompleto: string;
-  email: string;
-}): Promise<{ success: boolean; error?: unknown }> {
-  try {
-    const { error } = await supabase.from("raffle_entries").insert([{
-      nombre_completo: payload.nombreCompleto,
-      email: payload.email,
-    }]);
-    if (error) return { success: false, error };
-    return { success: true };
-  } catch (err) {
-    return { success: false, error: err };
-  }
-}
-
 export async function submitQuiz(payload: SubmitQuizPayload): Promise<SubmitQuizResult> {
   try {
     const submissionId = crypto.randomUUID();

@@ -45,17 +45,7 @@
 
 ---
 
-### B3 — Recogida de PII sin disclosure (sorteo)
-**Plataformas:** iOS + Android
-
-- **Problema:** Nombre y email se envían a Supabase. El consentimiento existe pero sin enlace a política.
-- **Por qué rechaza:** Google Data Safety y App Store Privacy Nutrition Label requieren disclosure explícito del uso de datos.
-- **Solución:** Añadir junto al formulario: *"Tus datos se usan para X. Ver política de privacidad [enlace]"*. Activar Data Safety en Play Console.
-- **Cuándo:** Días 3-4
-
----
-
-### B4 — Edad mínima 10 años — riesgo COPPA/RGPD
+### B3 — Edad mínima 10 años — riesgo COPPA/RGPD
 **Plataformas:** iOS + Android
 
 - **Problema:** La app acepta menores de 13 años. Edad mínima = 10. Se recogen datos obligatorios (edad, género).
@@ -67,7 +57,7 @@
 
 ---
 
-### B5 — Tracking de eventos sin consentimiento (RGPD)
+### B4 — Tracking de eventos sin consentimiento (RGPD)
 **Plataformas:** iOS + Android
 
 - **Problema:** `trackEvent()` envía eventos a Supabase sin opt-in. Hay `console.log` con datos sensibles.
@@ -105,7 +95,7 @@
 - Pruebas en dispositivo iOS real (no solo simulador)
 - Pruebas en dispositivo Android real
 - Verificar que todas las llamadas de red son HTTPS (ATS)
-- Smoke test del flujo completo: registro → sorteo → resultado
+- Smoke test del flujo completo: registro → resultado
 
 ### Día 7 — Builds de producción 🟢
 - Xcode: `Product → Archive → Validate → Upload` a App Store Connect

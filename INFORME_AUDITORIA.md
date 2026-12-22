@@ -50,17 +50,12 @@ Proyecto: futuro-brillante
    - **Rechazo:** Apple/Google requieren politica accesible desde la app.  
    - **Solucion:** crear pagina `PrivacyPolicy` y enlazarla desde Welcome/Resultados y/o menu.
 
-3) **Recoleccion de PII para sorteo sin disclosure claro**  
-   - **Problema:** nombre y email se envian a Supabase; consentimiento sin link a politica.  
-   - **Rechazo:** falta disclosure y cumplimiento de Data Safety.  
-   - **Solucion:** añadir link visible a politica + texto de uso de datos.
-
-4) **Datos sensibles (edad/genero) con posible menor de edad**  
+3) **Datos sensibles (edad/genero) con posible menor de edad**  
    - **Problema:** edad minima 10, genero obligatorio; requiere consideracion COPPA/consentimiento parental.  
    - **Rechazo:** riesgo legal si hay menores.  
    - **Solucion:** subir edad minima o agregar consentimiento parental y policy especifica.
 
-5) **Tracking de eventos sin opt-in/opt-out**  
+4) **Tracking de eventos sin opt-in/opt-out**  
    - **Problema:** `trackEvent` envia eventos a Supabase sin consentimiento.  
    - **Rechazo:** incumplimiento GDPR/Play Data Safety.  
    - **Solucion:** pedir consentimiento y gatear el tracking.
