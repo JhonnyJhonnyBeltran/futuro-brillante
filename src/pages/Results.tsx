@@ -1,11 +1,13 @@
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Download } from "lucide-react";
 import { Capacitor } from "@capacitor/core";
+import { toast } from "sonner";
 import Header from "@/components/Header";
 import ResultCard from "@/components/ResultCard";
+import SatisfaccionModal from "@/components/SatisfaccionModal";
 import type { CicloConPuntuacion, FamiliaKey } from "@/data/ciclos";
-import { trackEvent } from "@/lib/supabase";
+import { trackEvent, updateSatisfied } from "@/lib/supabase";
 import { FAMILIA_LABEL } from "@/components/ResultadosCiclos";
 
 interface Perfil {
@@ -63,6 +65,7 @@ function generarInformeHTML(data: ResultsData): string {
         <div style="font-size:17px;font-weight:900;color:#0f172a;letter-spacing:-0.3px;margin-bottom:3px;">${c.nombreGenerico ?? c.nombre}</div>
         <div style="font-size:11px;font-weight:600;color:#94a3b8;margin-bottom:8px;">${c.nombre} &nbsp;·&nbsp; ${c.area} &nbsp;·&nbsp; ${c.nivel}</div>
         <div style="font-size:12px;color:#475569;line-height:1.65;">${c.descripcion}</div>
+        ${c.sinAcceso ? `<div style="margin-top:8px;padding:7px 10px;border-radius:7px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:10.5px;color:#64748b;line-height:1.6;">Aunque no tengas los requisitos necesarios para cursar estos ciclos, ponte en contacto con el departamento de información y orientación profesional del CPIFP El Arenal y te ayudaremos a crear tu itinerario formativo</div>` : ""}
       </div>
     </div>`;
   }).join("");
@@ -139,6 +142,9 @@ function generarInformeHTML(data: ResultsData): string {
 
 const Results = () => {
   const navigate = useNavigate();
+  const [modalSatisfaccion, setModalSatisfaccion] = useState(false);
+  const [revealedCount, setRevealedCount] = useState(0);
+  const satisfaccionMostrada = useRef(false);
 
   const data = useMemo<ResultsData | null>(() => {
     const raw = sessionStorage.getItem("descubre-t_results");
@@ -156,6 +162,37 @@ const Results = () => {
       trackEvent("results_view", { top: results[0]?.nombre, familia: results[0]?.area });
     }
   }, [results]);
+
+  useEffect(() => {
+    if (
+      results.length > 0 &&
+      revealedCount >= results.length &&
+      !satisfaccionMostrada.current
+    ) {
+      satisfaccionMostrada.current = true;
+      const id = setTimeout(() => setModalSatisfaccion(true), 600);
+      return () => clearTimeout(id);
+    }
+  }, [revealedCount, results.length]);
+
+  const handleCardReveal = useCallback(() => {
+    setRevealedCount((c) => c + 1);
+  }, []);
+
+  const handleSatisfaccion = (satisfecho: boolean) => {
+    console.log("[satisfaccion] submissionId:", data?.submissionId, "| satisfecho:", satisfecho);
+    if (data?.submissionId) {
+      void updateSatisfied(data.submissionId, satisfecho);
+    }
+    trackEvent("satisfaction_response", { satisfecho, submission_id: data?.submissionId });
+    setModalSatisfaccion(false);
+    toast.success(
+      satisfecho
+        ? "¡Gracias por tu valoración!"
+        : "¡Gracias! Tu opinión nos ayuda a mejorar.",
+      { duration: 3000, className: "pointer-events-none" }
+    );
+  };
 
   const moreInfo = () => {
     window.open("https://fpelarenal.com/", "_blank", "noopener,noreferrer");
@@ -311,11 +348,27 @@ const Results = () => {
         </div>
 
         <div className="flex flex-col gap-3 sm:gap-4">
-          {results.map((r, i) => (
-            <div key={r.id} className="anim-fade-up" style={{ animationDelay: `${i * 100}ms` }}>
-              <ResultCard result={r} rank={i} />
+          {results.length === 0 ? (
+            <div className="anim-fade-up rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-sm">
+              Con las respuestas que has elegido no podemos asignarte automáticamente un ciclo, pero no te desanimes!
+              Te podemos ayudar en{" "}
+              <a
+                href="https://fpelarenal.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-600 underline"
+              >
+                https://fpelarenal.com/
+              </a>
+              . No dudes en contactarnos, te esperamos ;).
             </div>
-          ))}
+          ) : (
+            results.map((r, i) => (
+              <div key={r.id} className="anim-fade-up" style={{ animationDelay: `${i * 100}ms` }}>
+                <ResultCard result={r} rank={i} onReveal={handleCardReveal} />
+              </div>
+            ))
+          )}
         </div>
 
         <div className="mt-5 sm:mt-7 flex flex-col gap-3">
@@ -327,15 +380,22 @@ const Results = () => {
             Ver más información
           </button>
         </div>
-
-        <button
-          onClick={descargarInforme}
-          className="mt-4 sm:mt-6 mx-auto flex items-center gap-2 text-sm font-semibold text-gradient-accent"
-        >
-          <Download size={16} />
-          Descargar informe
-        </button>
+          {results.length > 0 && (
+            <button
+              onClick={descargarInforme}
+              className="mt-4 sm:mt-6 mx-auto flex items-center gap-2 text-sm font-semibold text-gradient-accent"
+            >
+              <Download size={16} />
+              Descargar informe
+            </button>
+          )}
       </main>
+
+      <SatisfaccionModal
+        open={modalSatisfaccion}
+        onClose={() => setModalSatisfaccion(false)}
+        onAnswer={handleSatisfaccion}
+      />
     </div>
   );
 };
